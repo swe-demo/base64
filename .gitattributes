@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.tex text
+*.sty text
+*.md text
+*.php text
+*.js text
+*.css text
+*.html text
+*.c text
+*.h text
+*.cpp text
+*.hpp text
+*.java text
