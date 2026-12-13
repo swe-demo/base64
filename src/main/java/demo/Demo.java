@@ -11,13 +11,13 @@ public class Demo {
      * @param args ignored
     */
     public static void main(final String[] args) {
-      byte[] in = {124,-23,45,56,-127,'a'};
-      System.out.println(Arrays.toString(in));
+        byte[] in = {124, -23, 45, 56, -127, 'a'};
+        System.out.println(Arrays.toString(in));
 
-      String s = Base64.getBase64(in);
-      System.out.println(s);
+        String s = Base64.getBase64(in);
+        System.out.println(s);
 
-      byte[] out = Base64.getBinary(s);
-      System.out.println(Arrays.toString(out));
+        byte[] out = Base64.getBinary(s);
+        System.out.println(Arrays.toString(out));
     }
 }
