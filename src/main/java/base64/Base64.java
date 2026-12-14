@@ -23,8 +23,6 @@ public final class Base64 {
         return SYMBOLS[binary & BASE64MASK];
     }
 
-    static private final Object LOCK = new Object();
-
     static private byte[] invSymbols = null;
 
     /**
@@ -34,12 +32,10 @@ public final class Base64 {
      * @return the corresponding six-bit value
      */
     private static int getBinary(final char symbol) {
-        synchronized (LOCK) {
-            if (invSymbols == null) {
-                invSymbols = new byte[256];
-                for (int i = 0; i < SYMBOLS.length; ++i) {
-                    invSymbols[SYMBOLS[i]] = (byte) i;
-                }
+        if (invSymbols == null) {
+            invSymbols = new byte[256];
+            for (int i = 0; i < SYMBOLS.length; ++i) {
+                invSymbols[SYMBOLS[i]] = (byte) i;
             }
         }
         return invSymbols[symbol & 0xff] & BASE64MASK;
